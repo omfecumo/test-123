@@ -1,4 +1,4 @@
-# SIAF de escritorio — macOS y Windows
+# SIAF de escritorio — macOS y Windows (y iPad)
 
 Aplicación de escritorio del **Sistema Integral de Administración de Finca (SIAF) v9.3.3** para **macOS** (DMG/PKG, Apple Silicon e Intel) y **Windows 10/11** (instalador, MSI o ZIP; x64 y ARM64). Una sola base de código: se abre con su propio icono (Finder, Dock, Launchpad / menú Inicio, Escritorio, barra de tareas), funciona sin Internet, guarda datos y respaldos en el equipo y añade el módulo opcional **SIAF Control y Automatización**. Lo específico de Windows está en [docs/WINDOWS.md](docs/WINDOWS.md).
 
@@ -27,6 +27,10 @@ Ejecución de CI [#7](https://github.com/omfecumo/test-123/actions/runs/38607980
 
 Descarga directa (sin iniciar sesión): **[versión preliminar siaf-windows-v9.3.3](https://github.com/omfecumo/test-123/releases/tag/siaf-windows-v9.3.3)** → `SIAF-9.3.3-x64-instalador.exe` (PC Intel/AMD) o `SIAF-9.3.3-arm64-instalador.exe` (PC ARM); también `.msi`, `.zip` portátil y `SHA256SUMS-windows.txt`. Compilados y probados en la ejecución de CI [Windows #8](https://github.com/omfecumo/test-123/actions/runs/38841126973) (también en sus **Artifacts**). **Sin firma Authenticode**: SmartScreen pedirá «Más información → Ejecutar de todas formas» (ver `docs/WINDOWS.md`).
 
+### iPad / iPhone
+
+En Safari abra **https://omfecumo.github.io/test-123/** → Compartir → **Agregar a inicio**. Queda como app con icono propio y funciona sin Internet; los datos quedan solo en el iPad. Detalles y la activación de GitHub Pages en [docs/IPAD.md](docs/IPAD.md).
+
 ## Documentación
 
 | Documento | Contenido |
@@ -34,6 +38,7 @@ Descarga directa (sin iniciar sesión): **[versión preliminar siaf-windows-v9.3
 | [docs/AUDITORIA.md](docs/AUDITORIA.md) | Fase 1: arquitectura, módulos, dependencias, almacenamiento, riesgos, funciones dependientes del navegador |
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Fase 2: comparación SwiftUI/WKWebView, Electron, Tauri; decisión; persistencia; seguridad |
 | [docs/INSTALACION.md](docs/INSTALACION.md) | macOS: instalar, actualizar, desinstalar, dónde están los datos |
+| [docs/IPAD.md](docs/IPAD.md) | iPad/iPhone: instalar desde Safari, datos y respaldos, sin conexión, publicación en GitHub Pages, pruebas |
 | [docs/WINDOWS.md](docs/WINDOWS.md) | Windows: arquitectura, instalación (NSIS/MSI/ZIP), desinstalación, automatización con UI Automation, compilación, firma Authenticode, pruebas |
 | [docs/MIGRACION.md](docs/MIGRACION.md) | Migración verificable desde la versión HTML |
 | [docs/AUTOMATIZACION.md](docs/AUTOMATIZACION.md) | Manual del módulo de grabación y automatización, permisos, limitaciones |

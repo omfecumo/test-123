@@ -11,6 +11,8 @@
     "prepare-web": "node scripts/prepare-web.mjs",
     "start": "npm run prepare-web && electron .",
     "test:unit": "node --test tests/unit/*.test.js",
+    "ipad": "node scripts/build-ipad.mjs",
+    "test:ipad": "node scripts/build-ipad.mjs && node tests/ipad/prueba-ipad.js",
     "test:e2e": "npm run prepare-web && playwright test",
     "test": "npm run test:unit && npm run test:e2e",
     "icons": "python3 scripts/make-icons.py",

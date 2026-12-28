@@ -1,0 +1,9 @@
+{
+  "app": "SIAF para iPad (aplicación web instalable)",
+  "version": "9.3.3-85351277f9d7",
+  "origen": "SIAF_v9_3_3.html",
+  "sha256Origen": "979fd17eb7da2a9a8de2bb12eaf52e7951a34d2bb41e5b8ae134fb6a230de738",
+  "sha256Index": "0eafd7d112fc279a04a7483dfa8c43f778cb59228d145223b4216b57772459ff",
+  "cambiosAlOriginal": "Solo se insertaron dos etiquetas en <head>: <link rel=\"manifest\" href=\"manifest.webmanifest\"> <link rel=\"apple-touch-icon\" href=\"icons/apple-touch-icon.png\">",
+  "generadoPor": "siaf-escritorio/scripts/build-ipad.mjs"
+}

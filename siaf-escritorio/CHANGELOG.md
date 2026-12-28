@@ -1,5 +1,13 @@
 # Registro de cambios — SIAF de escritorio
 
+## 9.3.3 (escritorio 3) — 2026-12-28 · iPad
+
+### Añadido
+- Versión para **iPad/iPhone** instalable desde Safari («Agregar a inicio»), sin Internet, publicada con GitHub Pages desde `docs/`: `scripts/build-ipad.mjs` (original verificado + 2 etiquetas en `<head>`), service worker `src/ipad/siaf-sw.js` (solo archivos del programa, nunca datos), iconos de iOS, `tests/ipad/prueba-ipad.js`, `docs/IPAD.md`.
+
+### Limitaciones conocidas
+- No es app de la App Store (requiere cuenta de Apple Developer y Xcode). Probada en Chromium emulando iPad, aún no en un iPad real.
+
 ## 9.3.3 (escritorio 2) — 2026-10-16 · Windows
 
 ### Añadido

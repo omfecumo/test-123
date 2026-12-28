@@ -8,6 +8,7 @@ Salidas:
   build/icon.icns     icns con 16…1024 px (Pillow escribe ICNS en cualquier sistema operativo)
   build/icon.ico      ico con 16…256 px para Windows
   src/automation-ui/icon.png  256 px para la ventana de automatización
+  src/ipad/icons/     iPad/iPhone y web instalable: placa a sangre completa (iOS redondea las esquinas por su cuenta)
 
 Uso: python3 scripts/make-icons.py
 """
@@ -66,6 +67,22 @@ def dibujar():
     return img.resize((1024, 1024), Image.LANCZOS)
 
 
+def iconos_ipad(icono):
+    """iOS aplica su propia máscara redondeada y rellena la transparencia de negro: se recorta la placa y se pinta el fondo."""
+    destino = RAIZ / 'src' / 'ipad' / 'icons'
+    destino.mkdir(parents=True, exist_ok=True)
+    placa = Image.new('RGBA', (824, 824), VERDE_OSCURO)
+    placa.alpha_composite(icono.crop((100, 100, 924, 924)))
+    placa = placa.convert('RGB')
+    for nombre, lado in (('apple-touch-icon.png', 180), ('icon-192.png', 192), ('icon-512.png', 512)):
+        placa.resize((lado, lado), Image.LANCZOS).save(destino / nombre, optimize=True)
+    # «maskable» (Android/Chrome): el logo dentro de la zona segura central del 80 %
+    seguro = Image.new('RGB', (512, 512), VERDE_OSCURO[:3])
+    chico = placa.resize((410, 410), Image.LANCZOS)
+    seguro.paste(chico, (51, 51))
+    seguro.save(destino / 'icon-maskable-512.png', optimize=True)
+
+
 def main():
     (RAIZ / 'build').mkdir(exist_ok=True)
     icono = dibujar()
@@ -76,7 +93,8 @@ def main():
     destino = RAIZ / 'src' / 'automation-ui'
     destino.mkdir(parents=True, exist_ok=True)
     icono.resize((256, 256), Image.LANCZOS).save(destino / 'icon.png')
-    print('Iconos generados en build/ y src/automation-ui/')
+    iconos_ipad(icono)
+    print('Iconos generados en build/, src/automation-ui/ y src/ipad/icons/')
 
 
 if __name__ == '__main__':
