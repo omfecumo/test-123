@@ -49,6 +49,7 @@ writeFileSync(join(destino, 'index.html'), index);
 writeFileSync(join(destino, 'manifest.webmanifest'), manifiesto + '\n');
 writeFileSync(join(destino, 'siaf-sw.js'), readFileSync(join(raiz, 'src', 'ipad', 'siaf-sw.js'), 'utf8').replaceAll('__VERSION__', version));
 for (const f of readdirSync(iconos)) copyFileSync(join(iconos, f), join(destino, 'icons', f));
+copyFileSync(join(raiz, 'src', 'ipad', 'SIAF.mobileconfig'), join(destino, 'SIAF.mobileconfig')); // perfil con el icono (scripts/make-perfil-ipad.py)
 writeFileSync(join(destino, '.nojekyll'), ''); // GitHub Pages: servir los archivos tal cual
 writeFileSync(join(destino, 'BUILD-INFO.json'), JSON.stringify({
   app: 'SIAF para iPad (aplicación web instalable)', version, origen: nombre, sha256Origen: esperada, sha256Index: sha(Buffer.from(index)),

@@ -9,6 +9,17 @@ SIAF se instala en el iPad como **aplicación web** desde Safari: queda con su p
 3. Abra SIAF desde el nuevo icono de la pantalla de inicio, **con conexión la primera vez**, y espere el aviso **«✅ Lista sin conexión»**. Desde ahí funciona en campo sin señal.
 4. Primer ingreso: usuario Administrador, PIN inicial **1234**; SIAF pide cambiarlo.
 
+### Otra forma: enviar un archivo al iPad (`SIAF.mobileconfig`)
+
+Un archivo HTML no se puede abrir como app en el iPad (iPadOS no lo ejecuta desde Archivos). Lo que sí admite es un **perfil de configuración** que pone el icono de SIAF en la pantalla de inicio y lo abre a pantalla completa:
+
+1. Envíe `SIAF.mobileconfig` al iPad (AirDrop, correo, iCloud Drive) o descárguelo en Safari desde https://omfecumo.github.io/test-123/SIAF.mobileconfig
+2. Ábralo (en Archivos, tóquelo). iPadOS dice «Perfil descargado».
+3. **Ajustes** → «Perfil descargado» (arriba) → **Instalar** → código del iPad → **Instalar**. Aparece «No firmado»: es normal, el perfil no está firmado con un certificado.
+4. En la pantalla de inicio aparece **SIAF**. Ábralo con conexión la primera vez y espere «✅ Lista sin conexión».
+
+El perfil **solo crea el icono** (no instala certificados, VPN ni restricciones, no permite gestionar el iPad). Se quita en Ajustes → General → VPN y gestión de dispositivos → SIAF → Eliminar perfil. Necesita que la dirección https esté publicada (GitHub Pages). Se genera con `scripts/make-perfil-ipad.py`.
+
 ## Sus datos
 
 * Se guardan **solo en ese iPad** (base de datos del navegador, dentro de la app instalada). Nada se envía a Internet ni a GitHub: la dirección solo entrega el programa, igual para todos y vacío.
