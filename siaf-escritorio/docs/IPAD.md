@@ -60,4 +60,6 @@ Para publicar una versión nueva: `cd siaf-escritorio && npm run test:ipad`, lue
 
 Capturas: `evidencias/capturas/ipad-01-en-linea.png`, `ipad-02-sin-conexion.png`.
 
+**Contra lo publicado** (31-12-2026, `SIAF_IPAD_URL=https://omfecumo.github.io/test-123/siaf/ node tests/ipad/prueba-ipad.js`): las mismas pruebas pasaron en la dirección real de GitHub Pages; `index.html` publicado idéntico al generado (SHA-256 `0eafd7d1…`). Capturas `ipad-publicado-*.png`. GitHub Pages sirve `SIAF.mobileconfig` como `application/octet-stream`: Safari lo descarga y se instala abriéndolo desde Archivos.
+
 **No probado aún en un iPad real con Safari** (el motor WebKit de iPadOS no está disponible en este entorno): falta comprobar «Agregar a inicio», el icono, la apertura sin señal y la cámara para fotos en el dispositivo. Limitaciones conocidas de Safari: no permite elegir una carpeta de respaldo automático (SIAF lo indica y ofrece «Crear respaldo ahora»).

@@ -5,7 +5,8 @@
 //   2. primer ingreso (PIN inicial 1234 → 2580) guardado en el dispositivo;
 //   3. SIN CONEXIÓN y con el servidor APAGADO: SIAF abre desde lo guardado y el PIN 2580 sigue valiendo (datos persisten);
 //   4. no se hace ninguna petición a otros sitios.
-// Uso: node scripts/build-ipad.mjs && node tests/ipad/prueba-ipad.js   (no prueba Safari real: ver docs/IPAD.md)
+// Uso: node scripts/build-ipad.mjs && node tests/ipad/prueba-ipad.js
+//      SIAF_IPAD_URL=https://omfecumo.github.io/test-123/siaf/ node tests/ipad/prueba-ipad.js   (contra lo publicado)   (no prueba Safari real: ver docs/IPAD.md)
 const { chromium, devices } = require('@playwright/test');
 const http = require('http');
 const fs = require('fs');
@@ -38,8 +39,9 @@ async function teclearPin(p, pin) { for (const d of pin) await p.keyboard.press(
 
 (async () => {
   fs.mkdirSync(EVID, { recursive: true });
-  const srv = await servidor();
-  const base = `http://127.0.0.1:${srv.address().port}${PREFIJO}`;
+  const publicado = process.env.SIAF_IPAD_URL;
+  const srv = publicado ? null : await servidor();
+  const base = publicado || `http://127.0.0.1:${srv.address().port}${PREFIJO}`;
   const perfil = fs.mkdtempSync(path.join(require('os').tmpdir(), 'siaf-ipad-'));
   const navegador = await chromium.launchPersistentContext(perfil, { ...devices['iPad Pro 11'], locale: 'es-CO', serviceWorkers: 'allow' });
   const externas = [];
@@ -72,10 +74,10 @@ async function teclearPin(p, pin) { for (const d of pin) await p.keyboard.press(
   ok(true, 'SIAF muestra «Lista sin conexión»');
   const cachés = await p.evaluate(async () => { const ks = await caches.keys(); const c = await caches.open(ks[0]); return { ks, n: (await c.keys()).length }; });
   ok(cachés.ks.length === 1 && cachés.ks[0].startsWith('siaf-ipad-') && cachés.n >= 7, `caché ${cachés.ks[0]} con ${cachés.n} archivos`);
-  await p.screenshot({ path: path.join(EVID, 'ipad-01-en-linea.png') });
+  await p.screenshot({ path: path.join(EVID, publicado ? 'ipad-publicado-01-en-linea.png' : 'ipad-01-en-linea.png') });
 
   // sin conexión y con el servidor apagado: todo debe salir del dispositivo
-  await new Promise(r => srv.close(r));
+  if (srv) await new Promise(r => srv.close(r));
   await navegador.setOffline(true);
   const antes = peticiones.length;
   await p.reload();
@@ -83,9 +85,9 @@ async function teclearPin(p, pin) { for (const d of pin) await p.keyboard.press(
   catch (e) { await p.screenshot({ path: path.join(RAIZ, 'test-results', 'ipad-fallo.png') }); console.log('PANTALLA:', await p.evaluate(() => document.body.innerText.slice(0, 500)).catch(x => x.message)); throw e; }
   if (await p.locator('.login').isVisible()) await teclearPin(p, '2580'); // la sesión puede seguir abierta
   await p.waitForSelector('#app .topbar', { timeout: 60000 });
-  ok(peticiones.length === antes, 'sin conexión y servidor apagado: SIAF abrió desde el dispositivo');
+  ok(peticiones.length === antes, publicado ? 'sin conexión: SIAF abrió desde el dispositivo' : 'sin conexión y servidor apagado: SIAF abrió desde el dispositivo');
   ok(true, 'el PIN 2580 sigue valiendo: los datos persisten en el dispositivo');
-  await p.screenshot({ path: path.join(EVID, 'ipad-02-sin-conexion.png') });
+  await p.screenshot({ path: path.join(EVID, publicado ? 'ipad-publicado-02-sin-conexion.png' : 'ipad-02-sin-conexion.png') });
 
   ok(externas.length === 0, 'ninguna petición a otros sitios' + (externas.length ? ': ' + externas.join(', ') : ''));
   ok(errores.length === 0, 'sin errores de JavaScript' + (errores.length ? ': ' + errores.join(' | ') : ''));
