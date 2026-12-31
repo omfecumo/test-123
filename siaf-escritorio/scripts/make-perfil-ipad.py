@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Genera SIAF.mobileconfig: perfil de configuración de iPadOS/iOS con un «Web Clip» que pone el icono de SIAF en la
-pantalla de inicio y abre https://omfecumo.github.io/test-123/ a pantalla completa, como una app.
+pantalla de inicio y abre https://omfecumo.github.io/test-123/siaf/ a pantalla completa, como una app.
 No instala certificados, VPN, restricciones ni gestión del dispositivo: solo el icono. Sin firma (iPadOS muestra «No firmado»).
 Se quita en Ajustes → General → VPN y gestión de dispositivos → SIAF → Eliminar perfil.
 Uso: python3 scripts/make-perfil-ipad.py   → src/ipad/SIAF.mobileconfig y ../docs/SIAF.mobileconfig
@@ -9,10 +9,10 @@ import plistlib, uuid
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-URL = 'https://omfecumo.github.io/test-123/'
+URL = 'https://omfecumo.github.io/test-123/siaf/'  # publicado desde la carpeta siaf/ de master
 # identificadores fijos: reinstalar el perfil reemplaza el anterior en vez de duplicar el icono
-UUID_PERFIL = str(uuid.uuid5(uuid.NAMESPACE_URL, URL + '#perfil')).upper()
-UUID_CLIP = str(uuid.uuid5(uuid.NAMESPACE_URL, URL + '#webclip')).upper()
+UUID_PERFIL = str(uuid.uuid5(uuid.NAMESPACE_URL, 'https://omfecumo.github.io/test-123/#perfil')).upper()
+UUID_CLIP = str(uuid.uuid5(uuid.NAMESPACE_URL, 'https://omfecumo.github.io/test-123/#webclip')).upper()
 icono = (RAIZ / 'src' / 'ipad' / 'icons' / 'apple-touch-icon.png').read_bytes()
 
 perfil = {

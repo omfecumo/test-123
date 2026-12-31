@@ -4,7 +4,7 @@ SIAF se instala en el iPad como **aplicación web** desde Safari: queda con su p
 
 ## Instalar en el iPad
 
-1. En el iPad, abra **Safari** (debe ser Safari) y entre a **https://omfecumo.github.io/test-123/**
+1. En el iPad, abra **Safari** (debe ser Safari) y entre a **https://omfecumo.github.io/test-123/siaf/**
 2. Toque el botón **Compartir** (cuadro con flecha hacia arriba, arriba a la derecha) → **Agregar a inicio** → **Agregar**.
 3. Abra SIAF desde el nuevo icono de la pantalla de inicio, **con conexión la primera vez**, y espere el aviso **«✅ Lista sin conexión»**. Desde ahí funciona en campo sin señal.
 4. Primer ingreso: usuario Administrador, PIN inicial **1234**; SIAF pide cambiarlo.
@@ -13,7 +13,7 @@ SIAF se instala en el iPad como **aplicación web** desde Safari: queda con su p
 
 Un archivo HTML no se puede abrir como app en el iPad (iPadOS no lo ejecuta desde Archivos). Lo que sí admite es un **perfil de configuración** que pone el icono de SIAF en la pantalla de inicio y lo abre a pantalla completa:
 
-1. Envíe `SIAF.mobileconfig` al iPad (AirDrop, correo, iCloud Drive) o descárguelo en Safari desde https://omfecumo.github.io/test-123/SIAF.mobileconfig
+1. Envíe `SIAF.mobileconfig` al iPad (AirDrop, correo, iCloud Drive) o descárguelo en Safari desde https://omfecumo.github.io/test-123/siaf/SIAF.mobileconfig
 2. Ábralo (en Archivos, tóquelo). iPadOS dice «Perfil descargado».
 3. **Ajustes** → «Perfil descargado» (arriba) → **Instalar** → código del iPad → **Instalar**. Aparece «No firmado»: es normal, el perfil no está firmado con un certificado.
 4. En la pantalla de inicio aparece **SIAF**. Ábralo con conexión la primera vez y espere «✅ Lista sin conexión».
@@ -36,13 +36,15 @@ Automático: cuando hay una versión nueva publicada, SIAF la descarga en segund
 * `siaf-escritorio/scripts/build-ipad.mjs` genera `docs/` (en la raíz del repositorio) desde el archivo **original** verificado con SHA-256; al original solo se le añaden dos etiquetas en `<head>` (manifiesto e icono de iOS). SIAF ya traía lo demás: `apple-mobile-web-app-*`, `viewport-fit=cover`, zonas seguras y el registro de `siaf-sw.js`.
 * `siaf-escritorio/src/ipad/siaf-sw.js`: service worker que guarda **solo los archivos del programa** (nunca datos), abre primero lo guardado y actualiza en segundo plano; la caché lleva la huella de la compilación.
 * Iconos `src/ipad/icons/` (generados por `scripts/make-icons.py`): placa a sangre completa, iOS redondea las esquinas.
-* Publicación: **GitHub Pages** desde la rama `claude/jolly-hypatia-9r8k3w`, carpeta `/docs`.
+* Publicación: **GitHub Pages**, carpeta `siaf/` de la rama `master` (copia de `docs/`).
 
 Regenerar y probar: `cd siaf-escritorio && npm run test:ipad`.
 
-### Activar GitHub Pages (una vez, lo hace el dueño del repositorio)
+### Publicación
 
-GitHub → repositorio `omfecumo/test-123` → **Settings → Pages** → «Build and deployment»: Source **Deploy from a branch**, Branch **`claude/jolly-hypatia-9r8k3w`**, carpeta **`/docs`** → **Save**. En 1–2 minutos queda en https://omfecumo.github.io/test-123/. (Si más adelante une la rama a `master`, cambie aquí la rama a `master` con la misma carpeta `/docs`.)
+GitHub Pages ya publica la rama `master` del repositorio (la página del proyecto MakeCode). SIAF se publica en la carpeta **`siaf/`** de `master`, sin tocar los archivos de MakeCode: https://omfecumo.github.io/test-123/siaf/
+
+Para publicar una versión nueva: `cd siaf-escritorio && npm run test:ipad`, luego copiar el contenido de `docs/` (en la raíz del repositorio) a `siaf/` en `master`, y hacer commit y push. GitHub Pages la publica en 1–2 minutos y los iPad la reciben sola la próxima vez que abran SIAF con conexión.
 
 ## Pruebas
 

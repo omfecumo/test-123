@@ -29,7 +29,7 @@ Descarga directa (sin iniciar sesión): **[versión preliminar siaf-windows-v9.3
 
 ### iPad / iPhone
 
-En Safari abra **https://omfecumo.github.io/test-123/** → Compartir → **Agregar a inicio**. Queda como app con icono propio y funciona sin Internet; los datos quedan solo en el iPad. Detalles y la activación de GitHub Pages en [docs/IPAD.md](docs/IPAD.md).
+En Safari abra **https://omfecumo.github.io/test-123/siaf/** → Compartir → **Agregar a inicio**. Queda como app con icono propio y funciona sin Internet; los datos quedan solo en el iPad. Detalles en [docs/IPAD.md](docs/IPAD.md).
 
 ## Documentación
 
